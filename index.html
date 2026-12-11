@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122924">
+  <title>Dispatch Board</title>
+  <link rel="stylesheet" href="board.css">
+  <script type="module" src="board.mjs"></script>
+</head>
+<body>
+  <header><div class="shell"><h1>Dispatch Board</h1><p>Plan work, limit active tasks, and track delivery.</p></div></header>
+  <main class="shell">
+    <section class="overview" aria-label="Board summary">
+      <div><strong id="total">0</strong><span>Total tasks</span></div>
+      <div><strong id="active">0 / 3</strong><span>In progress</span></div>
+      <div><strong id="done">0%</strong><span>Completed</span></div>
+    </section>
+    <form id="add-task">
+      <label for="title">New task<input id="title" name="title" maxlength="100" required placeholder="e.g. Draft release notes"></label>
+      <label for="priority">Priority<select id="priority" name="priority"><option>Normal</option><option>High</option><option>Low</option></select></label>
+      <button type="submit">Add task</button>
+    </form>
+    <div class="filter"><label for="search">Search tasks<input id="search" type="search" placeholder="Filter by task title"></label><p id="status" role="status"></p></div>
+    <div class="lanes" id="lanes" aria-label="Task board"></div>
+  </main>
+</body>
+</html>
